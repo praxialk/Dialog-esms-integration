@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="esms_sms_wizard_view_form" model="ir.ui.view">
+        <field name="name">esms.sms.wizard.form</field>
+        <field name="model">esms.sms.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send SMS Campaign">
+                <sheet>
+
+                    <!-- Campaign Name -->
+                    <div class="oe_title">
+                        <label for="campaign_name" class="o_form_label"/>
+                        <h1>
+                            <field name="campaign_name"
+                                   placeholder="e.g. March Promo, VIP Offer, Easter Greetings"/>
+                        </h1>
+                    </div>
+
+                    <!-- ── SECTION 1: Recipients ──────────────────── -->
+                    <group string="1.  Who receives this SMS?">
+                        <group>
+                            <field name="recipient_mode" widget="radio"/>
+                        </group>
+                        <group>
+                            <!-- Show contact picker only when mode = selected -->
+                            <field name="partner_ids"
+                                   widget="many2many_tags"
+                                   invisible="recipient_mode != 'selected'"
+                                   required="recipient_mode == 'selected'"/>
+
+                            <!-- Show tag picker only when mode = category -->
+                            <field name="partner_category_ids"
+                                   widget="many2many_tags"
+                                   invisible="recipient_mode != 'category'"
+                                   required="recipient_mode == 'category'"/>
+
+                            <!-- Show country picker only when mode = country -->
+                            <field name="country_id"
+                                   invisible="recipient_mode != 'country'"
+                                   required="recipient_mode == 'country'"/>
+                        </group>
+                    </group>
+
+                    <!-- Live preview bar -->
+                    <group string="Preview">
+                        <group>
+                            <field name="estimated_recipients" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="preview_numbers" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <!-- ── SECTION 2: Message ─────────────────────── -->
+                    <group string="2.  Write your message">
+                        <group colspan="2">
+                            <field name="personalise"/>
+                        </group>
+                        <group colspan="2">
+                            <field name="message"
+                                   nolabel="1"
+                                   widget="text"
+                                   placeholder="Type your SMS here.  Use {name} for contact name, {company} for your company name."
+                                   style="height: 110px; width: 100%; font-size: 14px;"/>
+                        </group>
+                        <group>
+                            <!-- Character count – turns orange >160, red >320 -->
+                            <field name="char_count"
+                                   readonly="1"
+                                   decoration-warning="char_count &gt; 160"
+                                   decoration-danger="char_count &gt; 320"/>
+                        </group>
+                        <group>
+                            <field name="sms_parts"
+                                   readonly="1"
+                                   decoration-warning="sms_parts == 2"
+                                   decoration-danger="sms_parts &gt;= 3"/>
+                        </group>
+                    </group>
+
+                    <!-- ── SECTION 3: Sending options ────────────── -->
+                    <group string="3.  Sending options">
+                        <group>
+                            <field name="payment_method"/>
+                        </group>
+<!--                        <group>-->
+<!--                            <field name="push_notification_url"-->
+<!--                                   placeholder="https://yoursite.com/sms/delivery  (optional)"/>-->
+<!--                        </group>-->
+                    </group>
+
+                </sheet>
+
+                <footer>
+                    <button name="action_send"
+                            type="object"
+                            string="  Send SMS Now"
+                            class="btn btn-primary"
+                            confirm="Are you sure you want to send this SMS to all selected recipients?"/>
+                    <button string="Cancel"
+                            class="btn btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action to open wizard standalone from menu -->
+    <record id="action_esms_sms_wizard" model="ir.actions.act_window">
+        <field name="name">Send SMS Campaign</field>
+        <field name="res_model">esms.sms.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>

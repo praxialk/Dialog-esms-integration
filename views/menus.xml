@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Root application menu ──────────────────────────────────── -->
+    <menuitem
+        id="menu_esms_root"
+        name="Dialog eSMS"
+        sequence="90"
+        web_icon="dialog_esms_integration,static/description/icon.png"/>
+
+    <!-- ── Sub-menus ──────────────────────────────────────────────── -->
+    <menuitem
+        id="menu_esms_send"
+        name="Send SMS Campaign"
+        parent="menu_esms_root"
+        action="action_esms_sms_wizard"
+        sequence="10"/>
+
+    <menuitem
+        id="menu_esms_logs"
+        name="Campaign Logs"
+        parent="menu_esms_root"
+        action="action_esms_sms_log"
+        sequence="20"/>
+
+    <menuitem
+        id="menu_esms_config"
+        name="Configuration"
+        parent="menu_esms_root"
+        action="base_setup.action_general_configuration"
+        sequence="30"/>
+
+</odoo>

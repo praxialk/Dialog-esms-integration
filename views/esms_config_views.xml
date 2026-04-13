@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_esms" model="ir.ui.view">
+        <field name="name">res.config.settings.view.esms</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">100</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//form" position="inside">
+                <app data-string="Dialog eSMS" string="Dialog eSMS" name="dialog_esms_integration">
+
+                    <block title="API Credentials" name="esms_credentials">
+                        <setting string="eSMS Login" help="Enter the username and password you use to log in to e-sms.dialog.lk">
+                            <div class="content-group">
+                                <div class="row mb-1">
+                                    <label for="esms_username" string="Username" class="col-sm-3 o_light_label col-form-label"/>
+                                    <div class="col-sm-9">
+                                        <field name="esms_username" placeholder="947XXXXXXXX" nolabel="1"/>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <label for="esms_password" string="Password" class="col-sm-3 o_light_label col-form-label"/>
+                                    <div class="col-sm-9">
+                                        <field name="esms_password" password="True" nolabel="1"/>
+                                    </div>
+                                </div>
+                                <div class="row mt-2">
+                                    <div class="col-sm-9 offset-sm-3">
+                                        <button name="action_test_esms_connection"
+                                                type="object"
+                                                string="Test Connection"
+                                                class="btn btn-secondary btn-sm"/>
+                                    </div>
+                                </div>
+                                <div class="row mt-1">
+                                    <span class="col-sm-3 o_light_label col-form-label o_form_label">Wallet Balance</span>
+                                    <div class="col-sm-9">
+                                        <field name="esms_wallet_balance" readonly="1" nolabel="1"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+
+                    <block title="SMS Defaults" name="esms_defaults">
+                        <setting string="Payment Method">
+                            <field name="esms_payment_method"/>
+                        </setting>
+                    </block>
+
+                    <block title="Birthday SMS Template" name="esms_birthday">
+                        <setting string="Birthday Message"
+                                 help="Sent automatically every year on each contact's birthday (at 08:00 AM). Use {name} for the contact's name and {company} for your company name.">
+                            <field name="esms_birthday_message"
+                                   style="width: 100%;"/>
+                        </setting>
+                        <setting string="Run Birthday SMS Manually"
+                                 help="Send birthday SMS right now to all contacts whose birthday is today. Useful for testing or if the scheduled job was missed.">
+                            <button name="action_run_birthday_sms_now"
+                                    type="object"
+                                    string="Run Birthday SMS Now"
+                                    class="btn btn-secondary btn-sm"
+                                    confirm="This will immediately send birthday SMS to all contacts with a birthday today. Continue?"/>
+                        </setting>
+                    </block>
+
+                </app>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ── Extend partner form view ───────────────────────────────── -->
+    <record id="res_partner_view_form_esms" model="ir.ui.view">
+        <field name="name">res.partner.form.esms</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Smart button in button box -->
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button name="action_esms_send_sms"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-comment"
+                        invisible="not id">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Send SMS</span>
+                    </div>
+                </button>
+            </xpath>
+
+            <!-- New SMS tab inside the notebook -->
+            <xpath expr="//notebook" position="inside">
+                <page string="SMS" name="esms_page" autofocus="0">
+                    <group>
+
+                        <group string="SMS Settings">
+                            <field name="esms_mobile"
+                                   placeholder="7XXXXXXXX  or  07XXXXXXXX  or  947XXXXXXXX"/>
+                            <field name="esms_birthday"/>
+                            <field name="esms_opt_out"/>
+                        </group>
+
+                        <group string="Help">
+                            <div class="alert alert-info o_form_no_border" role="alert">
+                                <strong>Accepted number formats:</strong><br/>
+                                <code>7XXXXXXXX</code>   – 9 digits<br/>
+                                <code>07XXXXXXXX</code>  – 10 digits<br/>
+                                <code>947XXXXXXXX</code> – 11 digits (with country code)
+                                <br/><br/>
+                                Set a <strong>Birthday</strong> date to automatically
+                                receive a birthday SMS every year via the daily cron job.
+                                <br/><br/>
+                                Tick <strong>Exclude from SMS Campaigns</strong> if this
+                                contact has asked not to receive SMS messages.
+                            </div>
+                        </group>
+
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- ── Server action bound to partner list ────────────────────── -->
+    <!--
+        This adds "Send SMS to Selected" inside the Action menu
+        when you tick contacts in the Contacts list view.
+    -->
+    <record id="action_esms_from_partner_list" model="ir.actions.server">
+        <field name="name">Send SMS to Selected</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+action = {
+    'type': 'ir.actions.act_window',
+    'name': 'Send SMS to Selected',
+    'res_model': 'esms.sms.wizard',
+    'view_mode': 'form',
+    'target': 'new',
+    'context': {
+        'default_recipient_mode': 'selected',
+        'default_partner_ids': env.context.get('active_ids', []),
+    },
+}
+        </field>
+    </record>
+
+</odoo>

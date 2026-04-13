@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_esms_sms_log_user,esms.sms.log user,model_esms_sms_log,base.group_user,1,0,1,0
+access_esms_sms_log_manager,esms.sms.log manager,model_esms_sms_log,base.group_system,1,1,1,1
+access_esms_sms_wizard_user,esms.sms.wizard user,model_esms_sms_wizard,base.group_user,1,1,1,1
+access_esms_sms_wizard_manager,esms.sms.wizard manager,model_esms_sms_wizard,base.group_system,1,1,1,1
+access_esms_api_user,esms.api user,model_esms_api,base.group_user,1,0,0,0
